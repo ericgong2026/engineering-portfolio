@@ -17,4 +17,6 @@
 
 The team's Fusion model. Each holder has L-shaped pins that tilt through the holes and hook behind the board, so no tools are needed.
 
-[Watch the exploded view animation](exploded-view.mp4)
+The model coming apart into its pieces ([download the video](exploded-view.mp4)):
+
+![The organizer separating into its board, holders, pins and spacers](exploded-view.gif)

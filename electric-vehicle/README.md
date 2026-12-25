@@ -30,7 +30,7 @@ The car during a competition run:
 
 ## Prototype test run
 
-Video of an early prototype ([full video](test-run.mp4))
+An early prototype leaving the start ([download the video](test-run.mp4)):
 
 ![A small car rolling away from a hand on a hallway floor](test-run.gif)
 

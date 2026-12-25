@@ -8,7 +8,7 @@ Aerospace engineering student at the University of Illinois Urbana-Champaign, ex
 
 ### [Rocket trajectory and engine gimbal simulations](rocket-simulations/README.md)
 
-Stellar Aerospace, a student rocket startup. I built a 1-D trajectory simulation in Python that showed the original design falling more than 60 km short of its target. I also implemented and tested a controller that steers the engine, which cut the tilt from a 15 m/s gust by 56% in a 2-D simulation.
+Stellar Aerospace, a student rocket startup. I built a 1-D trajectory simulation in Python that showed the original design falling more than 60 km short of its target. That design has since been replaced. I also implemented and tested a controller that steers the engine, which cut the tilt from a 15 m/s gust by 56% in a 2-D simulation.
 
 [![Rocket tilt over time with the engine locked and with PID control](rocket-simulations/gimbal-pid-response.png)](rocket-simulations/README.md)
 

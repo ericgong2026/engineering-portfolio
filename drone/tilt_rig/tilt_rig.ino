@@ -24,13 +24,17 @@ const int BASE_PWM = 110;     // throttle both motors sit at when level
 const int MAX_PWM = 170;      // cap (~2/3 power) to limit current
 const float I_LIMIT = 30.0;   // integral clamp, deg*s
 const float CUTOFF_DEG = 45.0;// disarm if the beam tips past this
+const int MAX_BAD_READS = 3;  // disarm after this many failed IMU reads in a row
 
-float Kp = 2.0, Ki = 0.0, Kd = 0.0;
+// Starting gains picked in simulation (see ../simulation), not yet tried on hardware.
+// Kd must not be 0: the motors respond slowly, so P alone swings wider until it tips.
+float Kp = 2.0, Ki = 0.0, Kd = 0.6;
 
 float gyroBias = 0;
 float angle = 0;
 float integral = 0;
 bool armed = false;
+int badReads = 0;
 int benchPwm = 0;
 unsigned long lastLoop = 0;
 int printCount = 0;
@@ -49,11 +53,12 @@ int16_t readWord() {
 }
 
 // Reads accel X, accel Z (in g) and gyro Y (in deg/s).
-void readImu(float &ax, float &az, float &gy) {
+// Returns false and leaves the values alone if the IMU did not answer.
+bool readImu(float &ax, float &az, float &gy) {
   Wire.beginTransmission(MPU_ADDR);
   Wire.write(0x3B);
-  Wire.endTransmission(false);
-  Wire.requestFrom(MPU_ADDR, (uint8_t)14);
+  if (Wire.endTransmission(false) != 0) return false;
+  if (Wire.requestFrom(MPU_ADDR, (uint8_t)14) != 14) return false;
   int16_t rax = readWord();
   readWord();               // accel Y (unused)
   int16_t raz = readWord();
@@ -64,6 +69,7 @@ void readImu(float &ax, float &az, float &gy) {
   ax = rax / 16384.0;       // +-2 g range
   az = raz / 16384.0;
   gy = rgy / 65.5;          // +-500 deg/s range
+  return true;
 }
 
 void setMotors(int a, int b) {
@@ -89,7 +95,9 @@ void handleSerial() {
     char c = Serial.read();
     switch (c) {
       case 'a':
-        if (fabs(angle) < 10.0) {
+        if (badReads > 0) {
+          Serial.println(F("IMU not answering, check its wires"));
+        } else if (fabs(angle) < 10.0) {
           integral = 0;
           benchPwm = 0;
           armed = true;
@@ -120,6 +128,9 @@ void setup() {
   Serial.setTimeout(20);
   Wire.begin();
   Wire.setClock(400000);
+  // Without this, a loose IMU wire can freeze the loop with the motors still on,
+  // and then the kill button does nothing because it is read in the same loop.
+  Wire.setWireTimeout(3000, true);
 
   writeReg(0x6B, 0x00);  // wake the MPU6050
   delay(100);
@@ -128,14 +139,20 @@ void setup() {
   writeReg(0x1C, 0x00);  // accel +-2 g
 
   Serial.println(F("Calibrating gyro, keep the beam still..."));
-  float ax, az, gy, sum = 0;
+  float ax = 0, az = 1, gy = 0, sum = 0;
+  int good = 0;
   for (int n = 0; n < 500; n++) {
-    readImu(ax, az, gy);
-    sum += gy;
+    if (readImu(ax, az, gy)) {
+      sum += gy;
+      good++;
+    }
     delay(2);
   }
-  gyroBias = sum / 500.0;
-  readImu(ax, az, gy);
+  if (good < 500) {
+    badReads = MAX_BAD_READS;
+    Serial.println(F("IMU NOT FOUND or loose. Fix the wires, then press reset"));
+  }
+  if (good > 0) gyroBias = sum / good;
   angle = ANGLE_SIGN * atan2(-ax, az) * RAD_TO_DEG;
   Serial.print(F("Gyro bias (deg/s): ")); Serial.println(gyroBias);
   printGains();
@@ -157,7 +174,15 @@ void loop() {
 
   // 1. Estimate the angle (complementary filter)
   float ax, az, gy;
-  readImu(ax, az, gy);
+  if (!readImu(ax, az, gy)) {
+    if (badReads < MAX_BAD_READS) badReads++;
+    if (badReads >= MAX_BAD_READS && (armed || benchPwm > 0)) {
+      disarm();
+      Serial.println(F("IMU LOST"));
+    }
+    return;                 // keep the last motor command for a single bad read
+  }
+  badReads = 0;
   float rate = ANGLE_SIGN * (gy - gyroBias);
   float accAngle = ANGLE_SIGN * atan2(-ax, az) * RAD_TO_DEG;
   angle = ALPHA * (angle + rate * dt) + (1.0 - ALPHA) * accAngle;

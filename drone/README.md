@@ -6,7 +6,7 @@
 
 **Goal:** learn how a drone's flight controller works by getting one axis working on a test rig, then move on to flying a small quadcopter.
 
-**Status:** planning stage. The rig has not been built, and the code has not been run on hardware. There are no test results yet.
+**Status:** planning stage. The rig has not been built, and the code has not been run on hardware. The rig code has been run against a [simulated rig](#simulation), so the only results so far are simulated.
 
 **The plan**
 
@@ -14,11 +14,25 @@
 2. Build the tilt rig: a 30 cm beam on a pivot with a motor and propeller at each end. The Arduino reads a motion sensor and changes the two motor speeds to hold the beam level.
 3. Learn to fly and tune a ready-made 65 mm quadcopter.
 
-**Where the code stands:** a first version of the [rig code](tilt_rig/tilt_rig.ino) compiles for the Arduino Mega. The rig code and the lesson sketches were written with Claude, an AI assistant. The rig code estimates the beam angle from a gyroscope and an accelerometer, then uses a PID controller to set the motor speeds, 250 times per second.
+**Where the code stands:** a first version of the [rig code](tilt_rig/tilt_rig.ino) compiles for the Arduino Mega. The rig code, the simulation and the lesson sketches were written with Claude, an AI assistant. The rig code estimates the beam angle from a gyroscope and an accelerometer, then uses a PID controller to set the motor speeds, 250 times per second.
 
-**Safety in the code:** it stops both motors if the kill button is pressed or the beam tips past 45 degrees. The starting gains are placeholders and need tuning on the real rig.
+**Safety in the code:** it stops both motors if the kill button is pressed, the beam tips past 45 degrees, or the motion sensor stops answering three times in a row. The starting gains come from simulation and still need tuning on the real rig.
 
 **Target for the rig:** hold level within about 3 degrees and recover from a light tap in under 1 second.
+
+## Simulation
+
+[sim.cpp](simulation/sim.cpp) runs the actual Arduino sketch on a computer. It stands in for the hardware: a beam on a pivot, two motors that take time to change speed, and a noisy motion sensor. The beam weight, motor thrust and motor delay are estimates, to be replaced with measurements once the rig exists.
+
+![Two simulated runs. With P only, the beam swings wider and tips over in about 1 second. With PID, it settles within 3 degrees and recovers from a tap.](simulation/tilt_rig_sim.png)
+
+What it showed:
+
+- **P control alone tips the beam over.** The motors take about 0.06 s (estimated) to respond, so the correction arrives late and each swing gets bigger. The D term, which pushes against rotation, is what makes it stable.
+- **Starting gains:** Kp 2 and Kd 0.6, with Ki 1 added last to remove the lean caused by one motor being weaker.
+- **Margin for wrong estimates:** those gains met the target on all 40 simulated rigs with randomly varied weight, thrust, motor delay, friction and balance.
+
+To rerun it: `cd simulation && python3 plot.py` (needs g++ and matplotlib).
 
 ## Lessons
 

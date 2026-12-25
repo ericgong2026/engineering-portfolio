@@ -10,10 +10,28 @@
 
 **The plan**
 
-1. Work through short Arduino Mega lessons on sensors, motor control and feedback loops, using a starter kit.
+1. Work through short [Arduino Mega lessons](#lessons) on sensors, motor control and feedback loops, using a starter kit.
 2. Build the tilt rig: a 30 cm beam on a pivot with a motor and propeller at each end. The Arduino reads a motion sensor and changes the two motor speeds to hold the beam level.
 3. Learn to fly and tune a ready-made 65 mm quadcopter.
 
-**Where the code stands:** a first version of the rig code compiles for the Arduino Mega. It was written with Claude, an AI assistant. It estimates the beam angle from a gyroscope and an accelerometer, then uses a PID controller to set the motor speeds, 250 times per second.
+**Where the code stands:** a first version of the [rig code](tilt_rig/tilt_rig.ino) compiles for the Arduino Mega. The rig code and the lesson sketches were written with Claude, an AI assistant. The rig code estimates the beam angle from a gyroscope and an accelerometer, then uses a PID controller to set the motor speeds, 250 times per second.
+
+**Safety in the code:** it stops both motors if the kill button is pressed or the beam tips past 45 degrees. The starting gains are placeholders and need tuning on the real rig.
 
 **Target for the rig:** hold level within about 3 degrees and recover from a light tap in under 1 second.
+
+## Lessons
+
+| Sketch | What it covers |
+|---|---|
+| [L0_blink](lessons/L0_blink/L0_blink.ino) | Uploading code, serial output |
+| [L1_led](lessons/L1_led/L1_led.ino) | Driving an LED from a pin |
+| [L2_button](lessons/L2_button/L2_button.ino) | Reading a button and ignoring contact bounce |
+| [L3_pot](lessons/L3_pot/L3_pot.ino) | Reading an analog voltage |
+| [L4_pwm](lessons/L4_pwm/L4_pwm.ino) | Dimming an LED with pulse-width modulation (PWM) |
+| [L5_timing](lessons/L5_timing/L5_timing.ino) | A fixed-rate 250 Hz loop without `delay()` |
+| [L6_sensors](lessons/L6_sensors/L6_sensors.ino) | Light and temperature sensors, low-pass filtering |
+| [L6b_tilt](lessons/L6b_tilt/L6b_tilt.ino) | Tilt switch and buzzer |
+| [L7_motor](lessons/L7_motor/L7_motor.ino) | Motor speed control with a kill button |
+| [L8_light_loop](lessons/L8_light_loop/L8_light_loop.ino) | Closed-loop (PI) control of light level |
+| [L9_lcd](lessons/L9_lcd/L9_lcd.ino) | Showing sensor readings on an LCD |

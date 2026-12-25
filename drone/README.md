@@ -22,7 +22,7 @@
 
 ## Simulation
 
-[sim.cpp](simulation/sim.cpp) runs the actual Arduino sketch on a computer. It stands in for the hardware: a beam on a pivot, two motors that take time to change speed, and a noisy motion sensor. The beam weight, motor thrust and motor delay are estimates, to be replaced with measurements once the rig exists.
+[sim.cpp](simulation/sim.cpp) runs the actual Arduino sketch on a computer. Claude wrote this simulation and picked the gains with it. It is simulation only, and nothing here has been tested on hardware. It stands in for the hardware: a beam on a pivot, two motors that take time to change speed, and a noisy motion sensor. The beam weight, motor thrust and motor delay are estimates, to be replaced with measurements once the rig exists.
 
 ![Two simulated runs. With P only, the beam swings wider and tips over in about 1 second. With PID, it settles within 3 degrees and recovers from a tap.](simulation/tilt_rig_sim.png)
 

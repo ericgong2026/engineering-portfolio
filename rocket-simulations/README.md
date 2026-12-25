@@ -18,4 +18,10 @@
 
 These results come from a 2-D model with placeholder fins, target masses and an assumed gimbal speed of 30 degrees per second. They show how the controller behaves, not how the real rocket will fly.
 
+## Leading the team
+
+- Set up the engineering teams in fall 2026 and built a system to track their progress.
+- Prepared and presented the December 8 checkpoint meeting.
+- Recruited about 8 members.
+
 The team's design files and code are not public.

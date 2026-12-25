@@ -38,6 +38,10 @@ ME 170 class project, team of 3. A dorm door organizer that goes up without tool
 
 [![CAD views of the organizer on a door, exploded, and cut through the pins](launchpad/cad-views.jpg)](launchpad/README.md)
 
+### [Drone and one-axis tilt rig (in progress)](drone/README.md)
+
+Personal project, at the planning stage. The first step is a beam with a motor and propeller at each end that an Arduino will hold level, to learn how a drone's flight controller works. The rig is not built yet.
+
 ## Tools
 
 - **CAD:** SolidWorks (CSWP), Siemens NX, Fusion 360, Onshape

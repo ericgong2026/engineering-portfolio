@@ -11,7 +11,7 @@
 - Used OpenRocket and my own script to calculate how fast the rocket rolls for each degree of aileron, about 60 degrees per second.
 - Found that a 0.5 degree fin misalignment needs about 12 degrees of aileron to cancel. The design only had 10 degrees of travel.
 - Calculated a fix: larger ailerons plus a jig that aligns the fins within 0.25 degrees.
-- Drafted actuator requirements of at least 5 N·m of torque and 200 degrees per second.
+- Drafted first-pass actuator requirements of at least 5 N·m of torque and 200 degrees per second.
 
 **Result:** the fix cuts the needed deflection by about 70%. The team adopted the larger ailerons.
 

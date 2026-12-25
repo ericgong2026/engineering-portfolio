@@ -34,6 +34,10 @@ What it showed:
 
 To rerun it: `cd simulation && python3 plot.py` (needs g++ and matplotlib).
 
+## Vibration test (next)
+
+Motor shaking makes the motion sensor's readings noisy, so the plan is to measure it before tuning the controller. [vibration_logger.ino](vibration/vibration_logger/vibration_logger.ino) records the sensor 1,000 times per second with the motors running, and [spectrum.m](vibration/spectrum.m) shows which frequencies the shaking is at. Claude wrote both. The logger compiles for the Mega and the plot script finds a known test frequency, but neither has been used with real sensor data.
+
 ## Lessons
 
 | Sketch | What it covers |

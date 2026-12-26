@@ -44,6 +44,13 @@ Personal project, at the planning stage. The first step is a beam with a motor a
 
 ## Tools
 
-- **CAD:** SolidWorks (CSWP), Siemens NX, Fusion 360, Onshape
+- **CAD:** SolidWorks, Siemens NX, Fusion 360, Onshape
 - **Code:** Python, C++, Java, Arduino
 - **Analysis:** OpenRocket, trajectory simulation, PID control, regression, trade studies
+
+## Certifications
+
+- SOLIDWORKS CSWP (professional) and CSWA (associate)
+- Microsoft Office Specialist: Excel
+- Python Essentials 1
+- MathWorks MATLAB, Simulink and Control Design Onramps (short introductory courses)

@@ -1,26 +1,32 @@
 # Eric Gong: engineering portfolio
 
-Aerospace engineering student at the University of Illinois Urbana-Champaign, expected May 2029. I work on guidance and control, simulation and CAD.
+I'm an aerospace engineering student at the University of Illinois Urbana-Champaign (expected May 2029) looking for a summer 2027 internship in guidance and control, flight test or systems integration. I'm a US citizen.
+
+Short on time? The first two projects are my guidance and control work.
 
 [LinkedIn](https://www.linkedin.com/in/gongeric)
 
 ## Projects
 
-### [Rocket trajectory and engine gimbal simulations](rocket-simulations/README.md)
-
-Stellar Aerospace, a student rocket startup. I built a 1-D trajectory simulation in Python that showed the original design falling more than 60 km short of its target. That design has since been replaced. I also implemented and tested a controller that steers the engine, which cut the tilt from a 15 m/s gust by 56% in a 2-D simulation.
-
-[![Rocket tilt over time with the engine locked and with PID control](rocket-simulations/gimbal-pid-response.png)](rocket-simulations/README.md)
-
 ### [Roll control for a 55 kg rocket](roll-control/README.md)
 
-Liquid Rocketry at Illinois. I found that a fin only 0.5 degrees out of line would need more aileron than the design had. Larger ailerons and a fin alignment jig cut the needed angle by about 70%.
+**Found that a fin only 0.5 degrees crooked would need more aileron than the rocket had.** I calculated a fix, larger ailerons plus a fin alignment jig, that cuts the needed angle by about 70%. The team adopted the larger ailerons. Liquid Rocketry at Illinois.
 
 [![Aileron angle needed against fin misalignment, before and after the fix](roll-control/aileron-needed.png)](roll-control/README.md)
 
+*The original ailerons (orange) pass their 10 degree limit before the fin error reaches 0.5 degrees. The fix (blue dot) needs about 3.6. Calculated, not flight tested.*
+
+### [Engine gimbal control and trajectory simulation](rocket-simulations/README.md)
+
+**Cut a rocket's worst tilt in a 15 m/s gust by 56% in a 2-D simulation.** I implemented and tested the PID controller that steers the engine. The rocket model and a starting set of gains were supplied. I also wrote a 1-D trajectory simulation in Python that showed the original design falling more than 60 km short of its target, and that design has since been replaced. Stellar Aerospace, a student rocket startup.
+
+[![Rocket tilt over time with the engine locked and with PID control](rocket-simulations/gimbal-pid-response.png)](rocket-simulations/README.md)
+
+*Left: the worst tilt in the gust drops from 1.15 to 0.50 degrees. Right: starting 3 degrees off vertical, the controller brings the rocket back within 0.1 degrees in 0.7 seconds.*
+
 ### [Autonomous electric car](electric-vehicle/README.md)
 
-Science Olympiad, team lead of 3. The car drives itself to a target distance and time given on event day, and usually stopped within about 10 cm. We placed 5th at the Illinois State Championship.
+**Placed 5th at the Illinois State Championship.** The car drives itself through a turn to a target distance and time given on event day, and usually stopped within about 10 cm. I led a team of 3, built the drive system and coded the regression that sets the motor commands. Science Olympiad.
 
 | LEGO EV3, early prototype | Belt drive, November 2025 | Arduino car, March 2026 |
 |---|---|---|
@@ -28,13 +34,13 @@ Science Olympiad, team lead of 3. The car drives itself to a target distance and
 
 ### [Model rocket](model-rocket/README.md)
 
-AE 100 class project. I designed a 20 in rocket in Siemens NX that carries an egg and an altimeter. It flew to about 362 ft, within about 3% of the 350 ft I predicted in OpenRocket.
+**Flew to about 362 ft, within about 3% of the 350 ft I predicted in OpenRocket.** I designed the 20 in rocket in Siemens NX to carry an egg and an altimeter. AE 100 class project.
 
 [![Photos of the rocket finished in the lab, on launch day and after landing](model-rocket/finished-launch-landing.jpg)](model-rocket/README.md)
 
 ### [LaunchPad door organizer](launchpad/README.md)
 
-ME 170 class project, team of 3. A dorm door organizer that goes up without tools. I made the engineering drawings for five of its parts.
+**Made the engineering drawings for five parts of a dorm door organizer that goes up without tools.** ME 170 class project, team of 3.
 
 [![CAD views of the organizer on a door, exploded, and cut through the pins](launchpad/cad-views.jpg)](launchpad/README.md)
 

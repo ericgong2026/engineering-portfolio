@@ -6,12 +6,12 @@
 
 **Goal:** build a car that drives itself through a turn to a target distance and time that are only given on event day.
 
+**Result:** the car usually stopped within about 10 cm of its target. We placed 5th at the Illinois State Championship and won a 1st and two 2nd places across 10 invitationals.
+
 **What I did**
 
 - Built the drive system around a 12 V brushless motor on the rear wheels and a servo that steers the front wheels.
 - Coded regression coefficients in Arduino C++ that turn the event-day angle, time and distance into motor commands.
-
-**Result:** the car usually stopped within about 10 cm of its target. We placed 5th at the Illinois State Championship and won a 1st and two 2nd places across 10 invitationals.
 
 ## How the car changed
 
@@ -38,8 +38,8 @@ An early prototype leaving the start ([download the video](test-run.mp4)):
 
 **Distance.** We measured distance in meters (vertical axis) against rotations (horizontal axis) and fitted a line, distance = 0.3285 × rotations + 0.1178, with R² = 0.9967.
 
-![Five measured points close to a straight line](distance-regression.png)
+![Distance against rotations, five measured points close to a straight line](distance-regression.png)
 
 **Time.** Time in seconds (vertical axis) against rotations (horizontal axis): time = 0.4447 × rotations − 0.1993, with R² = 0.9976.
 
-![Five measured points close to a straight line](time-regression.png)
+![Time against rotations, five measured points close to a straight line](time-regression.png)

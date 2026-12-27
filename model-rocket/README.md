@@ -6,9 +6,9 @@
 
 **Goal:** design and fly a rocket that carries an egg and an altimeter.
 
-**What I did:** designed the 20 in single-stage rocket in Siemens NX around an Estes D12-3 motor, and predicted its peak altitude in OpenRocket.
-
 **Result:** it flew to about 362 ft in September 2026, within about 3% of the 350 ft prediction.
+
+**What I did:** designed the 20 in single-stage rocket in Siemens NX around an Estes D12-3 motor, and predicted its peak altitude in OpenRocket.
 
 ![The rocket on its launch pad in a field](on-the-pad.jpg)
 

@@ -18,3 +18,38 @@
 ![Aileron angle needed against fin misalignment. The original ailerons pass the 10 degree limit at a 0.5 degree error. The larger ailerons with the jig need about 3.6 degrees.](aileron-needed.png)
 
 Aileron angle needed to cancel a crooked fin, before and after the fix. The lines assume the angle grows in proportion to the misalignment. These are calculations, not flight data.
+
+## How the numbers fit together
+
+A crooked fin makes a steady rolling torque, and the ailerons have to make an equal torque the other way. If both grow in proportion to their angle, the aileron needed is a constant times the fin error:
+
+```math
+\begin{aligned}
+\delta_a &= k\,\varepsilon \\
+k &= \frac{12^\circ}{0.5^\circ} = 24
+\end{aligned}
+```
+
+Here δ is the aileron angle, ε is the fin misalignment, and k is how many degrees of aileron one degree of fin error costs.
+
+**How crooked a fin can be.** Setting the aileron to its 10 degree limit gives the largest error the original design could cancel:
+
+```math
+\varepsilon_{max} = \frac{10^\circ}{24} \approx 0.42^\circ
+```
+
+At that point nothing is left for wind, so the real limit is smaller.
+
+**What each fix does.** The jig alone halves the worst fin error, from 0.5 to 0.25 degrees. The larger ailerons do the rest:
+
+| Design | Aileron needed | Within 10 degrees of travel? |
+|---|---|---|
+| Original | 12° | No |
+| Jig only | 6° | Yes |
+| Jig and larger ailerons | about 3.6° | Yes, with about 6° left for wind |
+
+**Why it couldn't be fixed in software.** The original ailerons hit their limit before they could cancel the roll, so no controller could have held it.
+
+## What this doesn't cover yet
+
+The analysis is a first pass. It treats the ailerons as linear and hasn't been checked against a wind tunnel or a flight.

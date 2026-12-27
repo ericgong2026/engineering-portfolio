@@ -19,6 +19,11 @@ function peaks = spectrum(varargin)
     peaks(k) = f(i);
     fprintf('%s: rms %.3f g, biggest peak %.0f Hz (%.3f g)\n', ...
             varargin{k}, sqrt(mean(az .^ 2)), f(i), top);
+    % The rig reads the IMU 500 times a second, so shaking near 500 Hz looks like a slow tilt.
+    risky = max(A(f >= 490));
+    if risky > 0.2
+      fprintf('  WARNING: %.2f g of shaking near 500 Hz. Change BASE_PWM in tilt_rig.ino and record again.\n', risky);
+    end
     plot(f, A, 'LineWidth', 1.5)
     names{end + 1} = varargin{k};
   end

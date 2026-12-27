@@ -18,7 +18,9 @@ const int PIN_POT = A0;
 const bool USE_POT = false;   // true once a pot is wired to A0
 
 const float ANGLE_SIGN = 1.0; // set to -1.0 if tipping the A end down reads negative
-const unsigned long LOOP_US = 4000;  // 250 Hz
+const unsigned long READ_US = 2000;  // read the IMU 500 times a second
+// Two readings are averaged for each control step, so control runs at 250 Hz.
+// Reading only once per step would make shaking near 250 Hz (15,000 rpm) look like a slow tilt.
 const float ALPHA = 0.98;     // complementary filter weight on the gyro
 const int BASE_PWM = 110;     // throttle both motors sit at when level
 const int MAX_PWM = 170;      // cap (~2/3 power) to limit current
@@ -36,7 +38,10 @@ float integral = 0;
 bool armed = false;
 int badReads = 0;
 int benchPwm = 0;
+unsigned long lastRead = 0;
 unsigned long lastLoop = 0;
+bool haveFirst = false;       // true when the first reading of a pair is waiting
+float ax1, az1, gy1;          // that first reading
 int printCount = 0;
 
 void writeReg(uint8_t reg, uint8_t val) {
@@ -66,8 +71,8 @@ bool readImu(float &ax, float &az, float &gy) {
   readWord();               // gyro X (unused)
   int16_t rgy = readWord();
   readWord();               // gyro Z (unused)
-  ax = rax / 16384.0;       // +-2 g range
-  az = raz / 16384.0;
+  ax = rax / 4096.0;        // +-8 g range
+  az = raz / 4096.0;
   gy = rgy / 65.5;          // +-500 deg/s range
   return true;
 }
@@ -136,7 +141,7 @@ void setup() {
   delay(100);
   writeReg(0x1A, 0x03);  // digital low-pass filter ~44 Hz (cuts motor vibration)
   writeReg(0x1B, 0x08);  // gyro +-500 deg/s
-  writeReg(0x1C, 0x00);  // accel +-2 g
+  writeReg(0x1C, 0x10);  // accel +-8 g, because motor shaking can go past 2 g
 
   Serial.println(F("Calibrating gyro, keep the beam still..."));
   float ax = 0, az = 1, gy = 0, sum = 0;
@@ -157,7 +162,7 @@ void setup() {
   Serial.print(F("Gyro bias (deg/s): ")); Serial.println(gyroBias);
   printGains();
   Serial.println(F("Send 'a' to arm, 'x' to disarm"));
-  lastLoop = micros();
+  lastLoop = lastRead = micros();
 }
 
 void loop() {
@@ -168,11 +173,10 @@ void loop() {
   }
 
   unsigned long now = micros();
-  if (now - lastLoop < LOOP_US) return;
-  float dt = (now - lastLoop) / 1e6;
-  lastLoop = now;
+  if (now - lastRead < READ_US) return;
+  lastRead = now;
 
-  // 1. Estimate the angle (complementary filter)
+  // 1. Read the IMU twice and average, then estimate the angle (complementary filter)
   float ax, az, gy;
   if (!readImu(ax, az, gy)) {
     if (badReads < MAX_BAD_READS) badReads++;
@@ -183,6 +187,18 @@ void loop() {
     return;                 // keep the last motor command for a single bad read
   }
   badReads = 0;
+  if (!haveFirst) {
+    ax1 = ax; az1 = az; gy1 = gy;
+    haveFirst = true;
+    return;
+  }
+  haveFirst = false;
+  ax = (ax + ax1) / 2;
+  az = (az + az1) / 2;
+  gy = (gy + gy1) / 2;
+  float dt = (now - lastLoop) / 1e6;
+  lastLoop = now;
+
   float rate = ANGLE_SIGN * (gy - gyroBias);
   float accAngle = ANGLE_SIGN * atan2(-ax, az) * RAD_TO_DEG;
   angle = ALPHA * (angle + rate * dt) + (1.0 - ALPHA) * accAngle;

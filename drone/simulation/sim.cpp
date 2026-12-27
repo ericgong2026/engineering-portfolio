@@ -28,6 +28,8 @@ std::map<std::string, double> P = {
   {"bias", 1.0},      // deg/s gyro bias
   {"start", 5},       // deg, beam angle when armed
   {"tap", 0},         // deg/s given to the beam by a tap
+  {"vib", 0},   // g, motor shaking on the accelerometer
+  {"vf", 250}, {"rng", 8},   // Hz, and g where the accelerometer clips
   {"tapAt", 6}, {"end", 10}, {"unplug", 0}, {"csv", 0}, {"seed", 1}};
 
 double t = 0, th = 0, om = 0, w[2] = {0, 0}, gyF = 0, axF = 0, azF = 1;
@@ -56,8 +58,10 @@ void step(double dt) {
   bool spin = pwm[0] + pwm[1] > 0;
   double s = 1 / sqrt(a / 2);      // so the noise is the stated rms after filtering
   gyF += a * (om / D + P["bias"] + (spin ? P["gyroNoise"] * s * N(rng) : 0) - gyF);
-  axF += a * (-sin(th) + (spin ? P["accNoise"] * s * N(rng) : 0) - axF);
-  azF += a * (cos(th) + (spin ? P["accNoise"] * s * N(rng) : 0) - azF);
+  auto clip=[&](double x){return fmax(-P["rng"],fmin(P["rng"],x));};
+  double vx = spin ? P["vib"]*sin(2*M_PI*P["vf"]*t) : 0, vz = spin ? P["vib"]*cos(2*M_PI*P["vf"]*t) : 0;
+  axF += a * (clip(vx-sin(th)) + (spin ? P["accNoise"] * s * N(rng) : 0) - axF);
+  azF += a * (clip(vz+cos(th)) + (spin ? P["accNoise"] * s * N(rng) : 0) - azF);
   t += dt;
 }
 const double DT = 1e-4;
@@ -76,7 +80,7 @@ uint8_t WireMock::requestFrom(uint8_t, uint8_t n) {
     buf[i] = (uint16_t)r >> 8; buf[i + 1] = r & 255;
   };
   memset(buf, 0, 14);
-  put(0, axF * 16384); put(4, azF * 16384); put(10, gyF * 65.5);
+  put(0, axF * 4096); put(4, azF * 4096); put(10, gyF * 65.5);
   pos = 0;
   return n;
 }
@@ -95,7 +99,7 @@ int main(int c, char **v) {
   snprintf(cmd, 80, "p%.4f\ni%.4f\nd%.4f\n", P["kp"], P["ki"], P["kd"]);
   Serial.in = cmd;
   for (int i = 0; i < 100; i++) { loop(); step(DT); }
-  double t0 = t; t = 0; lastLoop = 0; (void)t0;
+  double t0 = t; t = 0; lastLoop = lastRead = 0; (void)t0;
   Serial.in = "a"; 
   held = false;
   double outside = 0, sum2 = 0, sum = 0, peakLate = 0, peakTap = 0; int n = 0, k = 0;

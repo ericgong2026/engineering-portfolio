@@ -31,10 +31,11 @@ What it showed:
 - **P control alone tips the beam over.** The motors take about 0.06 s (estimated) to respond, so the correction arrives late and each swing gets bigger. The D term, which pushes against rotation, is what makes it stable.
 - **Starting gains:** Kp 2 and Kd 0.6, with Ki 1 added last to remove the lean caused by one motor being weaker.
 - **Margin for wrong estimates:** those gains met the target on all 40 simulated rigs with randomly varied weight, thrust, motor delay, friction and balance.
+- **A flaw found and fixed:** the first version read the motion sensor once per control step, 250 times per second. Shaking at almost exactly that rate looks like a slow tilt, because each reading catches the shake at nearly the same point (this is called aliasing). With 1 g of simulated shaking at 250.5 Hz, the beam wandered up to 8 degrees off level. Averaging two readings per step brought that back to about 1 degree. Shaking near 500 Hz still causes the problem, so the vibration test below has to check for it.
 
 To rerun it: `cd simulation && python3 plot.py` (needs g++ and matplotlib).
 
-**Replacing the guesses:** of the estimates, motor delay hurts recovery the most. In simulation, recovery from a tap goes from about 0.17 s with a 0.06 s delay to about 1.3 s with a 0.18 s delay, which misses the 1 second goal. Lowering Kp from 2 to 1 fixes that in simulation: at 0.18 s, 40 of 40 randomly varied rigs met the goal, against 13 of 40 with Kp 2. [motor_delay.py](simulation/motor_delay.py) is meant to measure the real delay from a phone recording, by tracking how the pitch of the propeller's whine rises after a speed change. Claude wrote it. It finds the right delay within about 0.005 s on made-up sound (`python3 motor_delay.py --test`), and it has not been tried on a real motor.
+**Replacing the guesses:** of the estimates, motor delay hurts recovery the most. In simulation, recovery from a tap goes from about 0.17 s with a 0.06 s delay to about 1.5 s with a 0.18 s delay, which misses the 1 second goal. Lowering Kp from 2 to 1 fixes that in simulation: at 0.18 s, 40 of 40 randomly varied rigs met the goal, against 8 of 40 with Kp 2. [motor_delay.py](simulation/motor_delay.py) is meant to measure the real delay from a phone recording, by tracking how the pitch of the propeller's whine rises after a speed change. Claude wrote it. It finds the right delay within about 0.005 s on made-up sound (`python3 motor_delay.py --test`), and it has not been tried on a real motor.
 
 ## Vibration test (next)
 

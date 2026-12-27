@@ -34,6 +34,8 @@ What it showed:
 
 To rerun it: `cd simulation && python3 plot.py` (needs g++ and matplotlib).
 
+**Replacing the guesses:** of the estimates, motor delay hurts recovery the most. In simulation, recovery from a tap goes from about 0.17 s with a 0.06 s delay to about 1.3 s with a 0.18 s delay, which misses the 1 second goal. [motor_delay.py](simulation/motor_delay.py) is meant to measure the real delay from a phone recording, by tracking how the pitch of the propeller's whine rises after a speed change. Claude wrote it. It finds the right delay within about 0.005 s on made-up sound (`python3 motor_delay.py --test`), and it has not been tried on a real motor.
+
 ## Vibration test (next)
 
 Motor shaking makes the motion sensor's readings noisy, so the plan is to measure it before tuning the controller. [vibration_logger.ino](vibration/vibration_logger/vibration_logger.ino) records the sensor 1,000 times per second with the motors running, and [spectrum.m](vibration/spectrum.m) shows which frequencies the shaking is at. Claude wrote both. The logger compiles for the Mega and the plot script finds a known test frequency, but neither has been used with real sensor data.

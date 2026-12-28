@@ -56,6 +56,7 @@ Personal project, at the planning stage. The first step is a beam with a motor a
 
 ## Certifications
 
+- SOLIDWORKS CSWP (professional) and CSWA (associate)
 - Microsoft Office Specialist: Excel
 - Python Essentials 1
 - MathWorks MATLAB, Simulink and Control Design Onramps (short introductory courses)

@@ -10,7 +10,7 @@ Short on time? The first two projects are my guidance and control work.
 
 ### [Roll control for a 55 kg rocket](roll-control/README.md)
 
-**Found that a fin only 0.5 degrees crooked would need more aileron than the rocket had.** I calculated a fix, larger ailerons plus a fin alignment jig, that cuts the needed angle by about 70%. The team adopted the larger ailerons. Liquid Rocketry at Illinois.
+**Found that a fin only 0.5 degrees crooked would need more aileron than the rocket had.** Ailerons are the small moving flaps that stop the rocket from spinning. I calculated a fix, larger ailerons plus a fin alignment jig, that cuts the needed angle by about 70%. The team adopted the larger ailerons. Liquid Rocketry at Illinois.
 
 [![Aileron angle needed against fin misalignment, before and after the fix](roll-control/aileron-needed.png)](roll-control/README.md)
 
@@ -46,7 +46,7 @@ Short on time? The first two projects are my guidance and control work.
 
 ### [Drone and one-axis tilt rig (in progress)](drone/README.md)
 
-Personal project, at the planning stage. The first step is a beam with a motor and propeller at each end that an Arduino will hold level, to learn how a drone's flight controller works. The rig is not built yet.
+Personal project, at the planning stage. The first step is a beam with a motor and propeller at each end that an Arduino will hold level, to learn how a drone's flight controller works. The rig is not built yet. The code and simulation on the page were written with Claude, an AI assistant.
 
 ## Tools
 

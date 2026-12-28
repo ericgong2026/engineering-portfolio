@@ -20,3 +20,13 @@ The team's Fusion model. Each holder has L-shaped pins that tilt through the hol
 The model coming apart into its pieces ([download the video](exploded-view.mp4)):
 
 ![The organizer separating into its board, holders, pins and spacers](exploded-view.gif)
+
+**Two of my drawings**
+
+![Fusion drawing of the Back Base Plate: a 460 by 300 mm steel sheet with a grid of 88 holes in its lower half](drawing-base-plate.png)
+
+The steel base plate: 460 by 300 mm of 1.5 mm AISI 1020 steel, with 88 holes of 6.35 mm on a 25.4 mm grid that the holders' pins hook into.
+
+![Fusion drawing of the Wall Compartment: a 120 by 96.5 mm ABS plate with four pin holes and a notch at the bottom edge](drawing-wall-compartment.png)
+
+The wall compartment: a 10 mm thick ABS plate with four 4.8 mm holes for its pins and a 12 mm notch along the bottom edge.
